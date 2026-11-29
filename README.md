@@ -57,7 +57,7 @@ The project uses the following design patterns:
 2. Navigate to the project directory:
 
    ```bash
-   cd Ocean-Explorer
+   cd ColumbusGameFinal
    ```
 
 3. Start the application:
