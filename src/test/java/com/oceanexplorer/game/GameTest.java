@@ -1,12 +1,18 @@
 package com.oceanexplorer.game;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 import java.awt.Point;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
+/**
+ * Tests game initialization, movement, undo, replay, and end conditions.
+ */
 class GameTest {
 
     private final Game game = createEmptyGame();
@@ -28,29 +34,34 @@ class GameTest {
     // INITIALIZATION TESTS
     // --------------------------------------------------
 
+    // Tests that the game starts in the Ready phase.
     @Test
     void gameStartsInReadyPhase() {
         assertEquals("Ready", game.getPhaseName());
     }
 
+    // Tests that the game initializes the player ship and its position.
     @Test
     void gameInitializesShip() {
         assertNotNull(game.getShip());
         assertNotNull(game.getShip().getPosition());
     }
 
+    // Tests that the game initializes the treasure and its location.
     @Test
     void gameInitializesTreasure() {
         assertNotNull(game.getTreasure());
         assertNotNull(game.getTreasure().getLocation());
     }
 
+    // Tests that the game initializes empty pirate and sea monster lists when no enemies are configured.
     @Test
     void gameInitializesEmptyEnemyLists() {
         assertTrue(game.getPirates().isEmpty());
         assertTrue(game.getSeaMonsters().isEmpty());
     }
 
+    // Tests that the game starts without any undo history.
     @Test
     void gameStartsWithNoUndoHistory() {
         assertFalse(game.canUndo());
@@ -60,6 +71,7 @@ class GameTest {
     // MOVEMENT TESTS
     // --------------------------------------------------
 
+    // Tests that the player ship moves one space east.
     @Test
     void playerMovesEast() {
         game.getShip().setPosition(new Point(5, 5));
@@ -72,6 +84,7 @@ class GameTest {
         );
     }
 
+    // Tests that the player ship moves one space west.
     @Test
     void playerMovesWest() {
         game.getShip().setPosition(new Point(5, 5));
@@ -84,6 +97,7 @@ class GameTest {
         );
     }
 
+    // Tests that the player ship moves one space north.
     @Test
     void playerMovesNorth() {
         game.getShip().setPosition(new Point(5, 5));
@@ -96,6 +110,7 @@ class GameTest {
         );
     }
 
+    // Tests that the player ship moves one space south.
     @Test
     void playerMovesSouth() {
         game.getShip().setPosition(new Point(5, 5));
@@ -108,6 +123,7 @@ class GameTest {
         );
     }
 
+    // Tests that the first player movement changes the game phase from Ready to Playing.
     @Test
     void firstMoveChangesPhaseFromReadyToPlaying() {
         game.getShip().setPosition(new Point(5, 5));
@@ -117,6 +133,7 @@ class GameTest {
         assertEquals("Playing", game.getPhaseName());
     }
 
+    // Tests that an invalid movement direction throws an exception with the expected message.
     @Test
     void invalidMovementDirectionThrowsException() {
         IllegalArgumentException exception = assertThrows(
@@ -131,6 +148,7 @@ class GameTest {
     // UNDO TESTS
     // --------------------------------------------------
 
+    // Tests that performing a movement creates undo history.
     @Test
     void movementCreatesUndoHistory() {
         game.getShip().setPosition(new Point(5, 5));
@@ -140,6 +158,7 @@ class GameTest {
         assertTrue(game.canUndo());
     }
 
+    // Tests that undo restores the player ship to its previous position.
     @Test
     void undoRestoresPreviousPlayerPosition() {
         game.getShip().setPosition(new Point(5, 5));
@@ -154,6 +173,7 @@ class GameTest {
         );
     }
 
+    // Tests that undo restores the game to its previous phase.
     @Test
     void undoRestoresPreviousPhase() {
         game.getShip().setPosition(new Point(5, 5));
@@ -165,6 +185,7 @@ class GameTest {
         assertEquals("Ready", game.getPhaseName());
     }
 
+    // Tests that undo removes the history entry for the move that was undone.
     @Test
     void undoRemovesHistoryEntry() {
         game.getShip().setPosition(new Point(5, 5));
@@ -176,6 +197,7 @@ class GameTest {
         assertFalse(game.canUndo());
     }
 
+    // Tests that undoing multiple moves restores the player position in reverse order.
     @Test
     void undoMultipleMovesRestoresPositionsInOrder() {
         game.getShip().setPosition(new Point(5, 5));
@@ -205,6 +227,7 @@ class GameTest {
         assertEquals("Ready", game.getPhaseName());
     }
 
+    // Tests that undo does not change the game when no undo history exists.
     @Test
     void undoWithoutHistoryDoesNotChangeGame() {
         game.getShip().setPosition(new Point(5, 5));
@@ -223,6 +246,7 @@ class GameTest {
     // REPLAY HISTORY TESTS
     // --------------------------------------------------
 
+    // Tests that replay history contains the initial game snapshot.
     @Test
     void replayHistoryContainsInitialSnapshot() {
         List<GameSnapshot> replayHistory =
@@ -235,6 +259,7 @@ class GameTest {
         );
     }
 
+    // Tests that replay history contains a new snapshot after a player movement.
     @Test
     void replayHistoryContainsSnapshotsAfterMoves() {
         game.getShip().setPosition(new Point(5, 5));
@@ -247,6 +272,7 @@ class GameTest {
         assertEquals(2, replayHistory.size());
     }
 
+    // Tests that replay snapshots are stored in chronological order with the correct ship positions.
     @Test
     void replayHistoryIsInChronologicalOrder() {
         game.getShip().setPosition(new Point(5, 5));
@@ -271,13 +297,24 @@ class GameTest {
     // TREASURE TESTS
     // --------------------------------------------------
 
+    // Tests that treasure detection returns false when the player is not at the treasure.
     @Test
     void checkTreasureReturnsFalseWhenPlayerIsNotAtTreasure() {
-        game.getShip().setPosition(new Point(5, 5));
+        Point treasurePosition = game.getTreasure().getLocation();
+        Point playerPosition = new Point(0, 0);
+
+        for (int y = 0; y < 10 && playerPosition.equals(treasurePosition); y++) {
+            for (int x = 0; x < 10 && playerPosition.equals(treasurePosition); x++) {
+                playerPosition = new Point(x, y);
+            }
+        }
+
+        game.getShip().setPosition(playerPosition);
 
         assertFalse(game.checkTreasure());
     }
 
+    // Tests that treasure detection returns true when the player reaches the treasure.
     @Test
     void checkTreasureReturnsTrueWhenPlayerReachesTreasure() {
         Point treasureLocation =
@@ -292,11 +329,13 @@ class GameTest {
     // COLLISION TESTS
     // --------------------------------------------------
 
+    // Tests that collision detection returns false when no enemies are present.
     @Test
     void checkCollisionsReturnsFalseWhenThereAreNoEnemies() {
         assertFalse(game.checkCollisions());
     }
 
+    // Tests that collision detection identifies the player colliding with a pirate.
     @Test
     void checkCollisionsDetectsPirateCollision() {
         GameConfig config = new GameConfig(
@@ -321,6 +360,7 @@ class GameTest {
         assertTrue(gameWithPirate.checkCollisions());
     }
 
+    // Tests that collision detection identifies the player colliding with a sea monster.
     @Test
     void checkCollisionsDetectsSeaMonsterCollision() {
         GameConfig config = new GameConfig(
@@ -349,6 +389,7 @@ class GameTest {
     // RESET TESTS
     // --------------------------------------------------
 
+    // Tests that resetting the game returns it to the Ready phase.
     @Test
     void resetReturnsGameToReadyPhase() {
         game.getShip().setPosition(new Point(5, 5));
@@ -360,6 +401,7 @@ class GameTest {
         assertEquals("Ready", game.getPhaseName());
     }
 
+    // Tests that resetting the game clears the undo history.
     @Test
     void resetClearsUndoHistory() {
         game.getShip().setPosition(new Point(5, 5));
@@ -373,6 +415,7 @@ class GameTest {
         assertFalse(game.canUndo());
     }
 
+    // Tests that resetting the game recreates the pirate and sea monster lists according to the configuration.
     @Test
     void resetReinitializesEnemyLists() {
         GameConfig config = new GameConfig(

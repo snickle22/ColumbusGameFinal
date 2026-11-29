@@ -16,6 +16,9 @@ import com.oceanexplorer.game.MoveCommand;
 
 import fi.iki.elonen.NanoHTTPD;
 
+/**
+ * NanoHTTPD server that exposes the game API and static web resources.
+ */
 public class GameServer extends NanoHTTPD {
 
     private Game game;
@@ -127,7 +130,7 @@ public class GameServer extends NanoHTTPD {
             }
         }
 
-        // Undo the move recent turn
+        // Undo the most recent turn
         if (uri.equals("/api/undo") &&
                 session.getMethod() == Method.POST) {
 

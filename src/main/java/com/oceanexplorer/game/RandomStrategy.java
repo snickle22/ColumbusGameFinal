@@ -3,6 +3,9 @@ package com.oceanexplorer.game;
 import java.awt.Point;
 import java.util.Random;
 
+/**
+ * Pirate movement strategy that chooses a random direction.
+ */
 public class RandomStrategy implements PirateStrategy {
     private final Random random = new Random();
 

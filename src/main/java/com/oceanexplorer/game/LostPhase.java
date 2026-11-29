@@ -1,5 +1,8 @@
 package com.oceanexplorer.game;
 
+/**
+ * Terminal state after the player collides with an enemy.
+ */
 public class LostPhase implements GamePhase {
 
     @Override

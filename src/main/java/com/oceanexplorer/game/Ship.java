@@ -4,6 +4,9 @@ package com.oceanexplorer.game;
 import java.awt.Point;
 import java.util.Random;
 
+/**
+ * Player-controlled ship that moves between open-water map cells.
+ */
 public class Ship {
 
     private final int dimensions;

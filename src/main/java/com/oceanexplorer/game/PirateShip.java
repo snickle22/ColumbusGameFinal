@@ -5,6 +5,9 @@ import java.awt.Point;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Pirate enemy that occupies open water and can move around the map.
+ */
 public class PirateShip {
 
     private Point position;

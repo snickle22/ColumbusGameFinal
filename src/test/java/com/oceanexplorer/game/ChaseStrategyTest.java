@@ -7,6 +7,9 @@ import java.util.ArrayList;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * Tests the pirate chase strategy's movement and obstacle behavior.
+ */
 public class ChaseStrategyTest {
 
     // Creates a 10x10 grid with all cells set to open water

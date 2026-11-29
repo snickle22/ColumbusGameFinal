@@ -3,6 +3,9 @@ package com.oceanexplorer.game;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Publishes named game events to registered observers.
+ */
 public class GameEventManager {
 
     private final List<GameObserver> observers = new ArrayList<>();

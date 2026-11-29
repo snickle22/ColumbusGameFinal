@@ -4,6 +4,9 @@ import java.awt.Point;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Treasure item placed randomly on an unoccupied water location.
+ */
 public class Treasure {
 
     private Point location;

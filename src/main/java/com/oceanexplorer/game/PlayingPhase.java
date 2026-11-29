@@ -1,6 +1,9 @@
 
 package com.oceanexplorer.game;
 
+/**
+ * Active state in which player and enemy turns are processed.
+ */
 public class PlayingPhase implements GamePhase {
 
     @Override

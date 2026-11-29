@@ -5,6 +5,9 @@ import java.awt.Point;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Sea monster enemy that moves randomly through open water.
+ */
 public class SeaMonster {
 
     private Point position;

@@ -1,6 +1,3 @@
-
-console.log("Ocean Explorer JavaScript is running!");
-
 // Store the settings used for the current game
 let lastGameConfig = null;
 

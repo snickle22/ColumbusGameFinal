@@ -3,6 +3,9 @@ package com.oceanexplorer.game;
 
 import java.util.Random;
 
+/**
+ * Singleton map that tracks water and island locations for the game.
+ */
 public class OceanMap {
 
     // The single shared instance of OceanMap

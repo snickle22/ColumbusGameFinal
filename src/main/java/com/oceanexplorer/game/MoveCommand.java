@@ -1,5 +1,8 @@
 package com.oceanexplorer.game;
 
+/**
+ * Command that moves the player's ship in a requested direction.
+ */
 public class MoveCommand implements GameCommand {
 
     private final String direction;

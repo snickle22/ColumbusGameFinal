@@ -5,8 +5,17 @@ import java.util.concurrent.CountDownLatch;
 
 import com.oceanexplorer.server.GameServer;
 
+/**
+ * Application entry point for the Ocean Explorer HTTP game server.
+ */
 public class Main {
 
+    /**
+     * Starts the server and keeps the application running.
+     *
+     * @param args command-line arguments, which are not used
+     * @throws IOException if the server cannot start
+     */
     public static void main(String[] args) throws IOException {
 
         GameServer server = new GameServer();

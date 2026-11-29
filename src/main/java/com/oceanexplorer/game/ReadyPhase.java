@@ -1,6 +1,9 @@
 
 package com.oceanexplorer.game;
 
+/**
+ * Initial state before the player makes the first move.
+ */
 public class ReadyPhase implements GamePhase {
 
     @Override

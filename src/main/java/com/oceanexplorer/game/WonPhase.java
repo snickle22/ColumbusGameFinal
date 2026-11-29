@@ -1,5 +1,8 @@
 package com.oceanexplorer.game;
 
+/**
+ * Terminal state after the player reaches the treasure.
+ */
 public class WonPhase implements GamePhase {
 
     @Override

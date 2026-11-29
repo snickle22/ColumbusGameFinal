@@ -6,6 +6,9 @@ import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
 
+/**
+ * Central game model that coordinates state, entities, commands, undo, and replay.
+ */
 public class Game {
 
     private final int gridSize;

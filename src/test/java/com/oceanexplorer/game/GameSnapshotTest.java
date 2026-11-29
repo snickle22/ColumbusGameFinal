@@ -10,6 +10,9 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * Tests snapshot capture and defensive-copy behavior for undo and replay.
+ */
 public class GameSnapshotTest {
 
     // 1. Snapshot saves the player's position

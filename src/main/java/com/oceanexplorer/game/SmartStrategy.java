@@ -2,6 +2,9 @@ package com.oceanexplorer.game;
 
 import java.awt.Point;
 
+/**
+ * Pirate movement strategy that prioritizes the larger distance to the player.
+ */
 public class SmartStrategy implements PirateStrategy {
 
     @Override

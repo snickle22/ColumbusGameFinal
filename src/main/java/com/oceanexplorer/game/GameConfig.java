@@ -1,6 +1,9 @@
 
 package com.oceanexplorer.game;
 
+/**
+ * Immutable configuration values used to create a game.
+ */
 public class GameConfig {
 
     private final int gridSize;

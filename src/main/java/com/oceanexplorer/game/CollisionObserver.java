@@ -1,5 +1,8 @@
 package com.oceanexplorer.game;
 
+/**
+ * Observer that changes the game to the lost phase after a collision.
+ */
 public class CollisionObserver implements GameObserver {
 
     private final Game game;

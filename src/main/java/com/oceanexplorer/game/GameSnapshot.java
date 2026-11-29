@@ -5,6 +5,9 @@ import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Stores a defensive copy of the game state for undo and replay operations.
+ */
 public class GameSnapshot {
 
     private final Point shipPosition;

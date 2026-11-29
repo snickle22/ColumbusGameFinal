@@ -4,6 +4,9 @@ package com.oceanexplorer.game;
 import java.awt.Point;
 import java.util.List;
 
+/**
+ * Serializable view of the game state returned to the browser.
+ */
 public class GameState {
 
     private final boolean[][] map;
