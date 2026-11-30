@@ -67,6 +67,7 @@ public class Game {
 
     private void initializeGame() {
 
+        //#region Singleton
         oceanMap = OceanMap.getInstance(gridSize);
         oceanMap.initializeMap();
         oceanMap.generateIslands(islandCount);
@@ -124,7 +125,7 @@ public class Game {
     public void reset() {
         initializeGame();
     }
-
+    //#region Command Pattern
     // Execute a command and save the previous turn for Undo
     public GameState executeCommand(GameCommand command) {
 
@@ -240,6 +241,7 @@ public class Game {
         return false;
     }
 
+    //#region Observer Pattern
     public boolean checkTreasure() {
 
         Point playerLocation = ship.getPosition();
